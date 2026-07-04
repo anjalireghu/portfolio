@@ -36,9 +36,101 @@ export const projects = [
     description:
       'A restaurant front-of-house experience reframed through UX and service design: roles, handoffs, rhythm, and recovery.',
     summary:
-      'A service design reflection on front-of-house systems, handoffs, and recovery moments in a live restaurant environment.',
-    role: 'Observation, journey mapping, service design',
-    timeline: '2024',
+      'Thindi, a Dublin restaurant, was losing items from takeaway orders every single day. I traced the errors to the design of one artifact, the printed kitchen ticket, and redesigned it within the constraints of an 80mm thermal printer and software the restaurant does not control.',
+    role: 'Solo designer & researcher',
+    methods:
+      'Contextual inquiry, error logging, comparative artifact analysis, stakeholder interviews, paper prototyping',
+    timeline: '[TK: 1 week, July 2026]',
+    status: '[TK: presented to owner]',
     tags: ['Service blueprinting', 'Observation', 'Journey mapping'],
+    caseStudy: {
+      title: 'Cutting packing errors at Thindi Dundrum restaurant by redesigning one printed ticket',
+      eyebrow: 'Thindi Kitchen Ticket Redesign',
+      heading: 'Blamed on staff, caused by design: redesigning the kitchen ticket.',
+      summary:
+        "Thindi, a busy Dublin restaurant, was losing 3–4 items from takeaway orders every day. I traced the errors to the KOT, the kitchen order ticket that tells staff what goes in every bag, and redesigned it within the constraints of an 80mm thermal printer and ordering software the restaurant doesn't control.",
+      stats: [
+        '[TK: N] errors logged over [TK: X] weeks of shifts',
+        '[TK: X%] of refunds traced to packing errors',
+        '~€[TK: X]/month estimated cost of missing items',
+        '[TK: X% fewer errors / X seconds faster verification] in packing simulation with the redesigned ticket',
+      ],
+      resultsNote:
+        'Manager and front-of-house staff independently estimated 3 to 4 missing items per day. The error log will be used to compare this staff estimate against recorded incidents.',
+      methodsList: [
+        {
+          title: 'Contextual inquiry',
+          body: 'Observed and worked the packing station across [TK: N] shifts, including Friday-night rush, documenting how staff actually read, mark, and verify tickets.',
+        },
+        {
+          title: 'Error log',
+          body: 'Logged every missing-item error over [TK: X weeks], tagged by date, shift type, order channel, and failure mode. [TK: N errors logged.]',
+        },
+        {
+          title: 'Refund records',
+          body: 'Reviewed [TK: 3] months of refund and complaint records with the manager, separating ticket-plausible causes from unrelated issues such as late drivers and wrong addresses.',
+        },
+        {
+          title: 'Comparative artifact analysis',
+          body: 'Compared four ticket formats: Just Eat, Deliveroo, Uber Eats, and the in-house Flipdish print. Same staff, same kitchen, same rush, but different information design.',
+        },
+      ],
+      packingSteps: [
+        'Scan the print for easily forgotten categories such as drinks, poppadoms, and desserts',
+        'Circle those items by hand',
+        'Hand-write counts at the bottom of the ticket, such as "poppadom x2" or "coke x3"',
+        'Strike through each line as its item goes in the bag',
+        'Count items on the receipt against items in the bag',
+      ],
+      ticketFormats: [
+        {
+          name: 'Deliveroo',
+          values: ['Yes, with per-category counts', 'Yes, "No of items: 7"', 'Yes', '2x prefix', 'Large, spaced', 'No'],
+        },
+        {
+          name: 'Uber Eats',
+          values: ['Yes', 'No', 'Strong', '2x prefix, bold', 'Large, bold names', 'No'],
+        },
+        {
+          name: 'Just Eat',
+          values: ['Yes', 'No', 'Partial', '1x prefix', 'Extra line spacing', 'No'],
+        },
+        {
+          name: 'Flipdish in-house',
+          values: ['Weak, thin dividers', 'No', 'Broken, sometimes misattached', 'Buried', 'Dense, truncated', 'Yes, up to five per ticket'],
+        },
+      ],
+      failureModes: [
+        {
+          title: 'Ghost items',
+          body: 'The Flipdish print opens with a block of zero-value lines, sometimes up to five €0.00 entries before the first real item. Packers must wade through noise before reaching signal, and real items camouflage among ghosts.',
+        },
+        {
+          title: 'Ambiguous modifiers',
+          body: '+Poppadom can print as a modifier hanging off a naan. It is not conceptually part of a naan, but it appears indented and is easily read as part of the line above. Line truncation compounds the problem.',
+        },
+        {
+          title: 'Structural collapse',
+          body: 'Items inside deals and bundles lose their category grouping. What the customer bought as a structured meal arrives at the packing station as a flat, disordered list.',
+        },
+        {
+          title: 'Missing aggregation',
+          body: 'There is no item count anywhere on the ticket. Verification requires manually counting lines under time pressure, against dense type, with modifiers that may or may not be separate packable items. Staff compensate by writing the count themselves.',
+        },
+      ],
+      constraints: [
+        '80mm thermal paper, effectively monochrome',
+        'No control over the POS or Flipdish software, so the redesign must be a vendor-implementable ticket spec, not a new system',
+        'Zero training budget, so the new ticket must work for current staff with no behaviour change',
+        'Must survive rush, so every design decision is judged at peak load, not during quiet service',
+      ],
+      designPrinciples: [
+        ['Suppress zero-value lines entirely', 'Ghost items'],
+        ['Promote every packable item to its own full line', 'Ambiguous modifiers'],
+        ['Preserve category grouping inside deals', 'Structural collapse'],
+        ['Add a summary count line at the ticket foot', 'Missing aggregation'],
+        ['Increase line height and add a dedicated tick zone per line', 'Adjacent-strike errors'],
+      ],
+    },
   },
 ]

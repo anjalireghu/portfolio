@@ -28,12 +28,12 @@ const skillGroups = [
 ]
 
 const clientLogos = [
-  { name: 'Client 1', src: '/logos/client-1.png' },
-  { name: 'Client 2', src: '/logos/client-2.webp' },
-  { name: 'Client 3', src: '/logos/client-3.png' },
-  { name: 'Client 4', src: '/logos/client-4.png' },
-  { name: 'Client 5', src: '/logos/client-5.png' },
-  { name: 'Client 6', src: '/logos/client-6.png' },
+  { name: 'Client 1', src: '/logos/normalized/solar.png', className: 'logo-solar' },
+  { name: 'Client 2', src: '/logos/normalized/carsome.png', className: 'logo-carsome' },
+  { name: 'Client 3', src: '/logos/normalized/dpdc.png', className: 'logo-dpdc' },
+  { name: 'Client 4', src: '/logos/normalized/vedanta.png', className: 'logo-vedanta' },
+  { name: 'Client 5', src: '/logos/normalized/glowfit.png', className: 'logo-growit' },
+  { name: 'Client 6', src: '/logos/normalized/sp.png', className: 'logo-sp' },
 ]
 
 function ScrollToHash() {
@@ -87,14 +87,6 @@ function Home() {
             Currently leading product strategy at VitalView AI, where I turn complex
             medical scans into clear, high-trust workflows for clinicians.
           </p>
-          <div className="hero-actions" aria-label="Portfolio actions">
-            <Link className="button button-primary" to="/#work">
-              View selected work
-            </Link>
-            <Link className="button button-secondary" to="/#contact">
-              Start a conversation
-            </Link>
-          </div>
         </div>
         <div className="hero-image-wrap">
           <img
@@ -107,7 +99,7 @@ function Home() {
           <p className="logo-strip-label">Worked on B2B products used by teams at:</p>
           <div className="logo-grid">
             {clientLogos.map((logo) => (
-              <div className="logo-item" key={logo.name}>
+              <div className={`logo-item ${logo.className}`} key={logo.name}>
                 <img src={logo.src} alt={logo.name} />
               </div>
             ))}

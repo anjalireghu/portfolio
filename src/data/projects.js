@@ -40,15 +40,23 @@ export const projects = [
     role: 'Solo designer & researcher',
     methods:
       'Contextual inquiry, error logging, comparative artifact analysis, stakeholder interviews, paper prototyping',
-    timeline: '[TK: 1 week, July 2026]',
-    status: '[TK: presented to owner]',
+    timeline: '1 week, July 2026',
+    status: 'Results presented to manager',
     tags: ['Service blueprinting', 'Observation', 'Journey mapping'],
     caseStudy: {
       title: 'Cutting packing errors at Thindi Dundrum restaurant by redesigning one printed ticket',
       eyebrow: 'Thindi Kitchen Ticket Redesign',
       heading: 'Blamed on staff, caused by design: redesigning the kitchen ticket.',
       summary:
-        "Thindi, a busy Dublin restaurant, was losing 3–4 items from takeaway orders every day. I traced the errors to the KOT, the kitchen order ticket that tells staff what goes in every bag, and redesigned it within the constraints of an 80mm thermal printer and ordering software the restaurant doesn't control.",
+        "Thindi's Dundrum branch was losing 3–4 items from takeaway orders on peak days. I traced the errors to the KOT, the kitchen order ticket that tells staff what goes in every bag, and redesigned it as a spec the restaurant could take to its POS provider, within the limits of a KOT printer.",
+      chips: [
+        'Field research',
+        'Information design',
+        'Human factors',
+        'Service design',
+        'Paper prototyping',
+        'Stakeholder interviews',
+      ],
       stats: [
         '[TK: N] errors logged over [TK: X] weeks of shifts',
         '[TK: X%] of refunds traced to packing errors',

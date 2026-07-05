@@ -68,22 +68,29 @@ function DetailedServiceCaseStudy({ project }) {
         <p className="case-study-eyebrow">{content.eyebrow}</p>
         <h1>{content.heading}</h1>
         <p className="case-study-summary">{content.summary}</p>
-        <div className="case-study-meta case-study-details case-study-details-wide" aria-label="Project details">
-          <div>
+        <div className="case-study-chips" aria-label="Case study skills and methods">
+          {content.chips.map((chip) => (
+            <span className="case-study-chip" key={chip}>
+              {chip}
+            </span>
+          ))}
+        </div>
+        <div className="case-study-meta-row" aria-label="Project details">
+          <div className="case-study-meta-item">
             <span>Role</span>
             <strong>{project.role}</strong>
           </div>
-          <div>
-            <span>Methods</span>
-            <strong>{project.methods}</strong>
-          </div>
-          <div>
+          <div className="case-study-meta-item">
             <span>Timeline</span>
             <strong>{project.timeline}</strong>
           </div>
-          <div>
+          <div className="case-study-meta-item">
             <span>Status</span>
             <strong>{project.status}</strong>
+          </div>
+          <div className="case-study-meta-item">
+            <span>Methods</span>
+            <strong>{project.methods}</strong>
           </div>
         </div>
       </header>
@@ -114,42 +121,39 @@ function DetailedServiceCaseStudy({ project }) {
           </div>
         </section>
 
-        <section className="case-study-section detailed-section" id="context">
-          <h2>Context</h2>
-          <div className="case-copy">
+        <section className="case-study-split-section" id="context">
+          <article className="case-study-split-column">
+            <p className="case-study-section-eyebrow">Context</p>
+            <h2>A busy restaurant running four order channels at once</h2>
             <p>
               I worked front-of-house at Thindi part-time, which meant I experienced this
               problem as a user before studying it as a designer. Thindi is a busy Indian
               restaurant in Dundrum, Dublin, running dine-in, collection, and delivery
-              simultaneously. During evening rush, one packing station handles orders
-              arriving from four different channels at once.
+              simultaneously.
             </p>
             <p>
-              Missing items were treated as a people problem: staff being careless under
-              pressure. Management&apos;s fixes, including mandatory counting and item
-              segregation, added verification work at exactly the moments when there was no
-              spare labour to do it. I suspected the real problem was not the people. It was
-              the piece of paper they were reading.
+              During evening rush, one packing station handles orders arriving from four
+              different channels: Just Eat, Deliveroo, Uber Eats, and the in-house Flipdish
+              system. The printed kitchen order ticket becomes the single source of truth for
+              what goes into every takeaway bag.
             </p>
-          </div>
-        </section>
+          </article>
 
-        <section className="case-study-section detailed-section" id="problem">
-          <h2>Problem</h2>
-          <div className="case-copy">
+          <article className="case-study-split-column" id="problem">
+            <p className="case-study-section-eyebrow">The Problem</p>
+            <h2>Missing items were blamed on staff, but caused by information design</h2>
             <p>
-              Every missing poppadom costs more than a poppadom. A missing item can mean a
-              refund, a second delivery, a bad review from a customer who was already hungry,
-              and a stressed staff member blamed for it. Manager and front-of-house staff
-              independently estimated 3 to 4 items go missing every day. [TK: connect this to
-              refund records or error log when data is available.]
+              Thindi&apos;s Dundrum branch was losing 3–4 items from takeaway orders on peak
+              days. A missing item can mean a refund, a second delivery, a bad review from a
+              hungry customer, and a stressed staff member blamed for it.
             </p>
             <p>
-              All of it traced back to one humble artifact: the printed ticket that comes off
-              the kitchen printer. It is the single source of truth for what goes in the bag,
-              but it was never designed for that job.
+              Management&apos;s fixes, including mandatory counting and item segregation, added
+              more verification work at exactly the moments when there was no spare labour to
+              do it. I suspected the real issue was not carelessness. It was the printed KOT
+              itself: dense, noisy, and not designed for fast packing under pressure.
             </p>
-          </div>
+          </article>
         </section>
 
         <section className="case-study-section detailed-section" id="research">
